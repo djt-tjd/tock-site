@@ -4,193 +4,253 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tock: Screensaver &amp; Widgets for Mac</title>
-  <meta name="description" content="Tock turns your Mac into a beautiful clock: flip clocks, glowing dials and big numerals for your screen saver, menu bar and desktop widgets.">
-  <meta property="og:title" content="Tock: a clock worth looking at">
+  <meta name="description" content="The desk clock your Mac was missing: 38 clock faces for your screen saver, menu bar and desktop widgets, with your calendar, timers and countdowns close by.">
+  <meta property="og:title" content="Tock: the desk clock your Mac was missing">
   <meta property="og:description" content="Flip clocks, glowing dials and big numerals for your Mac's screen saver, menu bar and desktop.">
-  <meta property="og:image" content="assets/og.jpg">
+  <meta property="og:image" content="https://djt-tjd.github.io/tock-site/assets/og.jpg">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#0a0a0c">
+  <meta name="theme-color" content="#111112">
   <link rel="icon" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/icon.png">
+  <link rel="preload" href="assets/fonts/InstrumentSerif-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="apple" viewBox="0 0 814 1000"><path fill="currentColor" d="M788 341c-6 4-108 62-108 190 0 149 131 201 135 203-1 3-21 72-69 142-43 62-88 124-157 124s-86-40-165-40c-77 0-104 41-167 41s-107-58-157-129C42 788 0 660 0 539 0 344 127 241 252 241c66 0 122 44 163 44 40 0 102-46 178-46 29 0 132 3 195 102zM554 159c31-37 54-89 54-140 0-7-1-14-2-20-51 2-112 34-149 77-28 32-55 84-55 136 0 8 1 16 2 18 3 1 9 2 14 2 46 0 103-31 136-73z"/></symbol>
+  <symbol id="tock" viewBox="0 0 16 16"><rect x="1" y="2" width="14" height="12" rx="4" fill="currentColor"/><path d="M8 8 5.6 6.6M8 8l3-1.8" stroke="#1c1c1e" stroke-width="1.4" stroke-linecap="round"/><circle cx="8" cy="8" r=".9" fill="#1c1c1e"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
 
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="./"><img src="assets/icon.png" alt="">Tock</a>
     <nav class="links">
       <a href="#faces">Faces</a>
+      <a href="#compare">vs macOS</a>
       <a href="#features">Features</a>
       <a href="#pricing">Pricing</a>
-      <a href="support.html">Support</a>
-      <a class="button small" href="#pricing">Coming soon</a>
+      <a href="#faq">FAQ</a>
     </nav>
+    <div class="aside">
+      <a href="support.html">Support</a>
+      <a class="btn small" href="#pricing"><svg><use href="#apple"/></svg>Coming soon</a>
+    </div>
   </div>
 </header>
 
 <main>
-  <section class="hero">
+  <section class="hero" style="padding-top:72px">
     <div class="wrap">
-      <p class="eyebrow">For your Mac</p>
-      <h1>A clock worth<br>looking at.</h1>
-      <p class="lede">Tock turns your Mac into a beautiful clock: flip clocks, glowing dials and big numerals for your screen saver, menu bar and desktop.</p>
+      <a class="badge" href="#features"><b>New</b> Tock 1.0 for macOS ›</a>
+      <h1 class="serif">The desk clock<br><span class="muted">your Mac was missing.</span></h1>
+      <p class="lede">Thirty-eight clock faces for your screen saver, menu bar and desktop: flip clocks, glowing dials and big numerals, with your calendar, timers and countdowns close by.</p>
       <div class="cta">
-        <a class="button" href="#pricing">Coming soon to the Mac App Store</a>
-        <a class="button ghost" href="#faces">See the faces</a>
+        <a class="btn" href="#pricing"><svg><use href="#apple"/></svg>Coming soon for Mac</a>
+        <a class="btn dark" href="#faces">See the faces</a>
       </div>
-      <p class="price-note">Free to download · Tock Pro from $4.99 a year, with a free week</p>
+      <div class="meta"><span>Native SwiftUI</span><span>No account, nothing collected</span><span>Apple silicon &amp; Intel</span></div>
     </div>
-    <img class="hero-image" src="assets/hero.jpg" width="2000" height="1090"
-         alt="A desktop display showing Tock's Midnight face, in front of a wall of other Tock faces including flip clocks.">
+
+    <div class="wrap">
+      <div class="showcase" id="showcase">
+        <div class="menubar" aria-hidden="true">
+          <svg><use href="#apple"/></svg><b>Tock</b>
+          <span class="hide-sm">File</span><span class="hide-sm">Edit</span><span class="hide-sm">View</span><span class="hide-sm">Window</span><span class="hide-sm">Help</span>
+          <span class="right"><svg><use href="#tock"/></svg><span id="menuclock">Sat 6 Dec 10:09</span></span>
+        </div>
+        <div class="stage">
+          <div class="slide on"><img src="assets/hero.jpg" alt="Tock's Midnight face on a desktop display, in front of a wall of other faces."></div>
+          <div class="slide"><img src="assets/screensaver.jpg" alt="The Ember face full screen on a display." loading="lazy"></div>
+          <div class="slide"><img src="assets/side.jpg" alt="A clock beside a month calendar and the next event." loading="lazy"></div>
+          <div class="slide"><img src="assets/widgets.jpg" alt="Tock widgets on a Mac desktop." loading="lazy"></div>
+          <div class="slide"><img src="assets/focus.jpg" alt="A Pomodoro in red flip digits, with a timer and a countdown." loading="lazy"></div>
+          <div class="slide"><img src="assets/night.jpg" alt="A clock in deep red on a dark display." loading="lazy"></div>
+          <button class="round prev" aria-label="Previous"><svg style="rotate:180deg"><use href="#chev"/></svg></button>
+          <button class="round next" aria-label="Next"><svg><use href="#chev"/></svg></button>
+          <button class="pause" aria-label="Pause or play the slideshow"><span class="sym">❚❚</span> <span class="word">Pause</span></button>
+        </div>
+      </div>
+      <p class="caption" aria-live="polite"><b>Faces</b>Thirty-eight of them, from classic dials to split-flaps.</p>
+      <div class="thumbs">
+        <button class="on" aria-label="Faces"><img src="assets/hero.jpg" alt=""></button>
+        <button aria-label="Screen saver"><img src="assets/screensaver.jpg" alt="" loading="lazy"></button>
+        <button aria-label="Side by side"><img src="assets/side.jpg" alt="" loading="lazy"></button>
+        <button aria-label="Widgets"><img src="assets/widgets.jpg" alt="" loading="lazy"></button>
+        <button aria-label="Focus"><img src="assets/focus.jpg" alt="" loading="lazy"></button>
+        <button aria-label="Night mode"><img src="assets/night.jpg" alt="" loading="lazy"></button>
+      </div>
+      <div class="trust"><div>
+        <span><span class="dot"></span>Free with three faces</span>
+        <span>Tock Pro <strong>$4.99 a year</strong> after a free week</span>
+        <span>or <strong>$9.99 once</strong></span>
+      </div></div>
+    </div>
   </section>
 
   <section id="faces">
     <div class="wrap">
-      <div class="section-head">
-        <h2>38 faces. One is yours.</h2>
-        <p>Classic dials, split-flap clocks, glowing horizons and big bold numerals. Change colors, fonts and hands, and save your own.</p>
+      <div class="head">
+        <h2 class="serif">Pick a face. Any face.</h2>
+        <p class="lede">Classic dials, split-flaps, glowing horizons and big bold numerals, or the time beside your day. Try a few.</p>
       </div>
-      <div class="faces">
-        <figure><img src="assets/face-midnight.jpg" alt="" loading="lazy"><figcaption>Midnight</figcaption></figure>
-        <figure><img src="assets/face-departures.jpg" alt="" loading="lazy"><figcaption>Departures</figcaption></figure>
-        <figure><img src="assets/face-ember.jpg" alt="" loading="lazy"><figcaption>Ember</figcaption></figure>
-        <figure><img src="assets/face-sunset.jpg" alt="" loading="lazy"><figcaption>Sunset</figcaption></figure>
-        <figure><img src="assets/face-paper.jpg" alt="" loading="lazy"><figcaption>Paper</figcaption></figure>
-        <figure><img src="assets/face-arrivals.jpg" alt="" loading="lazy"><figcaption>Arrivals</figcaption></figure>
-        <figure><img src="assets/face-forest.jpg" alt="" loading="lazy"><figcaption>Forest</figcaption></figure>
-        <figure><img src="assets/face-blush.jpg" alt="" loading="lazy"><figcaption>Blush</figcaption></figure>
-        <figure><img src="assets/face-lime.jpg" alt="" loading="lazy"><figcaption>Lime</figcaption></figure>
-        <figure><img src="assets/face-editorial.jpg" alt="" loading="lazy"><figcaption>Editorial</figcaption></figure>
-        <figure><img src="assets/face-orchid.jpg" alt="" loading="lazy"><figcaption>Orchid</figcaption></figure>
-        <figure><img src="assets/face-tide.jpg" alt="" loading="lazy"><figcaption>Tide</figcaption></figure>
+      <div class="panel picker">
+        <div class="display">
+          <div class="screen"><img id="faceimg" src="assets/faces/midnight.jpg" width="1280" height="800" alt="The Midnight face."></div>
+          <div class="neck"></div><div class="foot"></div>
+        </div>
+        <div class="understood"><span id="facename">Midnight is</span><span class="tag" id="facekind">a dial</span><span class="tag" id="facetier">Free</span></div>
+        <div class="chips" id="chips"></div>
       </div>
     </div>
   </section>
 
-  <section id="features" style="padding-top: 24px">
+  <section id="compare">
+    <div class="wrap narrow">
+      <div class="head">
+        <h2 class="serif">The built-in clock, or Tock?</h2>
+        <p class="lede">macOS shows you the time. Here's what Tock adds.</p>
+      </div>
+      <div class="panel compare">
+        <table>
+          <thead><tr>
+            <th></th>
+            <th class="us"><span><img src="assets/icon.png" alt="">Tock</span></th>
+            <th><span><span class="sys"><svg><use href="#apple"/></svg></span>macOS</span></th>
+          </tr></thead>
+          <tbody>
+            <tr><th>When your Mac rests</th><td class="us"><i>✓</i>A clock face of your choice, full screen on every display</td><td><i>–</i>A screen saver, with the lock screen clock</td></tr>
+            <tr><th>Clock faces</th><td class="us"><i>✓</i>38: dials, split-flaps, glows and big numerals</td><td><i>–</i>Not built in</td></tr>
+            <tr><th>Your day beside the time</th><td class="us"><i>✓</i>Calendar, next event, batteries, a second city or the year</td><td><i>–</i>Not built in</td></tr>
+            <tr><th>Desktop widgets</th><td class="us"><i>✓</i>Ten widgets in your face's colors and type</td><td><i>–</i>Clock and Calendar widgets in the system style</td></tr>
+            <tr><th>At night</th><td class="us"><i>✓</i>Deep red on black, on a schedule or always</td><td><i>–</i>Night Shift warms the colors</td></tr>
+            <tr><th>Focus</th><td class="us"><i>✓</i>Pomodoro and timer in big flip digits, full screen or in the menu bar</td><td><i>–</i>Timers in the Clock app</td></tr>
+            <tr><th>Countdowns</th><td class="us"><i>✓</i>On your face or as a widget</td><td><i>–</i>Not built in</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="footnote">Compared with macOS 26. Tock is not made by or affiliated with Apple.</p>
+    </div>
+  </section>
+
+  <section id="features">
     <div class="wrap">
-      <div class="feature">
-        <div class="text">
-          <span class="tag">Screen saver</span>
+      <div class="head">
+        <h2 class="serif">Made for the time you glance at.</h2>
+        <p class="lede">A clock you'll actually look at, on the screen saver, the desktop and the menu bar. Six things it does well.</p>
+      </div>
+      <div class="features narrow">
+
+        <article class="panel feature">
+          <div class="pill"><span class="ic"><svg viewBox="0 0 16 16"><use href="#tock"/></svg></span>Screen saver <kbd>⌘</kbd><kbd>↩</kbd></div>
           <h3>When your Mac rests, the time takes over.</h3>
-          <p>After the idle time you choose, Tock fills every display with your face. Move the mouse or press a key and you're back.</p>
-          <ul>
-            <li>Every display, every size, crisp and smooth</li>
-            <li>Tells you if the macOS screen saver would start first</li>
-            <li>Show it any time with ⌘↩</li>
-          </ul>
-        </div>
-        <img src="assets/screensaver.jpg" alt="The Ember face full screen on a desktop display." loading="lazy">
-      </div>
+          <p>After the idle time you choose, Tock fills every display with your face. Press ⌘↩ in Tock to show it any time.</p>
+          <div class="points"><div>Every display and size, crisp and smooth</div><div>Starts after the idle time you choose</div><div>Any key or a move of the mouse, and you're back</div></div>
+          <div class="shot"><img src="assets/screensaver.jpg" alt="The Ember face full screen on a display." loading="lazy"></div>
+        </article>
 
-      <div class="feature flip">
-        <div class="text">
-          <span class="tag">Side by side</span>
+        <article class="panel feature">
+          <div class="pill"><span class="ic">▦</span>Side by side</div>
           <h3>Your day, beside the time.</h3>
-          <p>Put your calendar, your batteries, a second city or the whole year next to the clock. Add your next event, a countdown or your battery under any face.</p>
-        </div>
-        <img src="assets/side.jpg" alt="A clock beside a month calendar with the next event." loading="lazy">
-      </div>
+          <p>Put your calendar, batteries, a second city or the whole year next to the clock, and your next event or a countdown under any face.</p>
+          <div class="points"><div>A month calendar with your next event</div><div>Batteries for your Mac and Magic accessories</div><div>A second city, or the year in dots</div></div>
+          <div class="shot"><img src="assets/side.jpg" alt="A clock beside a calendar." loading="lazy"></div>
+        </article>
 
-      <div class="feature">
-        <div class="text">
-          <span class="tag">Widgets</span>
+        <article class="panel feature">
+          <div class="pill"><span class="ic">✎</span>Customize <span class="pro-chip">PRO</span></div>
+          <h3>Make any face yours.</h3>
+          <p>Change the colors, fonts and hands of any face, see it live on your Mac as you go, and save it as your own.</p>
+          <div class="points"><div>Background, ticks, numerals and hands in any color</div><div>Themes to start from, and fonts to match</div><div>Save as many faces of your own as you like</div></div>
+          <div class="shot"><img src="assets/customize.jpg" alt="Tock's Customize page, with colors for each part of the face." loading="lazy"></div>
+        </article>
+
+        <article class="panel feature">
+          <div class="pill"><span class="ic">◫</span>Widgets <span class="pro-chip">PRO</span></div>
           <h3>Widgets that match your face.</h3>
-          <p>Ten desktop widgets in your face's colors and type. Change the face and they follow.</p>
-          <ul>
-            <li>Clock Face, Side by Side and Digital</li>
-            <li>Today, Up Next and World Clock</li>
-            <li>Batteries, Countdown, Uptime and Year</li>
-          </ul>
-        </div>
-        <img src="assets/widgets.jpg" alt="Tock widgets arranged on a Mac desktop." loading="lazy">
-      </div>
+          <p>Ten desktop widgets in your face's colors and type. Change the face, and they follow.</p>
+          <div class="points"><div>Clock Face, Side by Side and Digital</div><div>Today, Up Next and World Clock</div><div>Batteries, Countdown, Uptime and Year</div></div>
+          <div class="shot"><img src="assets/widgets.jpg" alt="Tock widgets on a Mac desktop." loading="lazy"></div>
+        </article>
 
-      <div class="feature flip">
-        <div class="text">
-          <span class="tag">Focus</span>
+        <article class="panel feature">
+          <div class="pill"><span class="ic">◷</span>Focus</div>
           <h3>Focus, beautifully timed.</h3>
-          <p>A Pomodoro and a timer in big flip digits, full screen or tucked in the menu bar. Count down to the dates that matter, on your face or as a widget.</p>
-        </div>
-        <img src="assets/focus.jpg" alt="A full-screen Pomodoro in red flip digits, with a timer and a countdown." loading="lazy">
-      </div>
+          <p>A Pomodoro and a timer in big flip digits, full screen or tucked in the menu bar. And countdowns to the dates that matter.</p>
+          <div class="points"><div>Focus and break rounds, start to finish</div><div>A timer you can see from across the room</div><div>Countdowns on your face or as a widget</div></div>
+          <div class="shot"><img src="assets/focus.jpg" alt="A Pomodoro in red flip digits." loading="lazy"></div>
+        </article>
 
-      <div class="feature">
-        <div class="text">
-          <span class="tag">Night mode</span>
+        <article class="panel feature">
+          <div class="pill"><span class="ic">☾</span>Night mode</div>
           <h3>Easy on the eyes at night.</h3>
-          <p>At night the clock turns deep red on black, on a schedule or always. Nothing but red light in a dark room.</p>
-        </div>
-        <img src="assets/night.jpg" alt="A clock face in deep red on a dark display." loading="lazy">
-      </div>
-    </div>
-  </section>
-
-  <section style="padding-top: 24px">
-    <div class="wrap">
-      <div class="grid">
-        <div class="card"><div class="icon">⌁</div><h4>Lives in the menu bar</h4><p>Switch faces, start a timer or show the clock from one small icon.</p></div>
-        <div class="card"><div class="icon">◐</div><h4>Made for the Mac</h4><p>Native, light and quiet. Starts at login if you like, and stays out of the way.</p></div>
-        <div class="card"><div class="icon">◎</div><h4>Private by design</h4><p>Your calendar stays on your Mac. Tock collects no data at all.</p></div>
+          <p>After dark the clock turns deep red on black, on a schedule or always. Nothing but a soft red glow in a dark room.</p>
+          <div class="points"><div>Deep red on black, or your face dimmed</div><div>On a schedule, or always</div><div>Works with every face</div></div>
+          <div class="shot"><img src="assets/night.jpg" alt="A clock in deep red." loading="lazy"></div>
+        </article>
       </div>
     </div>
   </section>
 
   <section id="pricing">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Free to start. Pro to make it yours.</h2>
-        <p>Try every Pro face, the customizing and the widgets free for a week.</p>
+    <div class="wrap narrow">
+      <div class="head">
+        <h2 class="serif">Free to start. Pro to make it yours.</h2>
+        <p class="lede">Try every Pro face, customizing and the widgets free for a week.</p>
       </div>
       <div class="plans">
-        <div class="plan">
+        <div class="panel plan">
           <h3>Tock</h3>
           <p class="amount">Free</p>
           <p class="alt">Forever</p>
           <ul>
-            <li><strong>3 faces:</strong> Midnight, Paper and Mono</li>
-            <li>Screen saver on every display</li>
-            <li>Menu bar clock and controls</li>
+            <li><strong>Three faces:</strong> Midnight, Paper and Mono</li>
+            <li>The clock on every display</li>
+            <li>Menu bar controls</li>
             <li>Timer, Pomodoro and countdowns</li>
             <li>Night mode</li>
           </ul>
+          <a class="btn dark" href="#faq">Coming soon to the Mac App Store</a>
         </div>
-        <div class="plan pro">
+        <div class="panel plan pro">
           <h3>Tock Pro</h3>
-          <p class="amount">$4.99 <small>a year</small></p>
-          <p class="alt">after a free week, or <strong style="color:var(--ink)">$9.99 once</strong></p>
+          <p class="amount">$4.99<small>a year</small></p>
+          <p class="alt">after a free week, or <strong>$9.99 once</strong></p>
           <ul>
             <li>Everything in Tock</li>
-            <li><strong>35 more faces:</strong> flip clocks, glows, big numerals, side by side</li>
-            <li><strong>Make any face yours:</strong> colors, fonts and hands, saved as your own</li>
+            <li><strong>35 more faces:</strong> split-flaps, glows, numerals, side by side</li>
+            <li><strong>Make any face yours</strong> and save it</li>
             <li><strong>Ten desktop widgets</strong> in your face's colors</li>
           </ul>
+          <a class="btn" href="#faq"><svg><use href="#apple"/></svg>Coming soon</a>
         </div>
       </div>
-      <p class="price-note" style="text-align:center">Prices in US dollars; the App Store shows yours. Cancel any time in your App Store account.</p>
+      <p class="footnote">Prices in US dollars; the App Store shows yours. Cancel any time in your App Store account.</p>
     </div>
   </section>
 
-  <section>
-    <div class="wrap">
-      <div class="section-head"><h2>Questions</h2></div>
+  <section id="faq">
+    <div class="wrap narrow">
+      <div class="head"><h2 class="serif">Questions</h2></div>
       <div class="faq">
         <details><summary>Which Macs does Tock run on?</summary><p>Any Mac with macOS 13 Ventura or later, Apple silicon or Intel. The desktop widgets need macOS 14 Sonoma or later.</p></details>
         <details><summary>Does it replace the macOS screen saver?</summary><p>Tock shows its own full-screen clock after the idle time you choose. If the macOS screen saver or display sleep is set to start sooner, Tock tells you, so the clock gets its turn.</p></details>
         <details><summary>What does the free week include?</summary><p>Everything in Tock Pro. It becomes $4.99 a year after the week unless you cancel in your App Store account at least a day before it ends.</p></details>
         <details><summary>Does Tock collect any data?</summary><p>No. Your calendar events are read on your Mac to show your next event and never leave it. There are no analytics or accounts. See the <a href="privacy.html">privacy policy</a>.</p></details>
         <details><summary>I bought Pro on another Mac. How do I get it here?</summary><p>Open Tock, then About › Restore Purchases, signed in with the same Apple Account.</p></details>
+        <details><summary>Something isn't working.</summary><p>The <a href="support.html">support page</a> covers the usual fixes, and how to reach us.</p></details>
       </div>
     </div>
   </section>
 
   <section class="closing">
     <div class="wrap">
-      <img class="icon" src="assets/icon.png" alt="Tock app icon">
-      <h2>Make time look good.</h2>
+      <img src="assets/icon.png" alt="Tock app icon">
+      <h2 class="serif">Make time look good.</h2>
       <p class="lede">Tock is coming soon to the Mac App Store.</p>
+      <div class="cta"><a class="btn" href="#faces">See the faces</a><a class="btn dark" href="support.html">Get in touch</a></div>
     </div>
   </section>
 </main>
@@ -206,5 +266,94 @@
   </div>
 </footer>
 
+<script>
+(() => {
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Showcase slideshow
+  const slides = [...document.querySelectorAll(".slide")];
+  const thumbs = [...document.querySelectorAll(".thumbs button")];
+  const caption = document.querySelector(".caption");
+  const pause = document.querySelector(".pause");
+  const captions = [
+    ["Faces", "Thirty-eight of them, from classic dials to split-flaps."],
+    ["Screen saver", "When your Mac rests, every display becomes a clock."],
+    ["Side by side", "Your calendar and next event beside the time."],
+    ["Widgets", "Ten desktop widgets in your face's colors."],
+    ["Focus", "A Pomodoro, a timer and countdowns in big flip digits."],
+    ["Night mode", "Deep red on black, for a dark room."],
+  ];
+  let i = 0, timer = null;
+  const show = n => {
+    i = (n + slides.length) % slides.length;
+    slides.forEach((s, k) => s.classList.toggle("on", k === i));
+    thumbs.forEach((t, k) => t.classList.toggle("on", k === i));
+    caption.innerHTML = `<b>${captions[i][0]}</b>${captions[i][1]}`;
+  };
+  const setPause = playing => {
+    pause.querySelector(".sym").textContent = playing ? "❚❚" : "▶";
+    pause.querySelector(".word").textContent = playing ? "Pause" : "Play";
+  };
+  const stop = () => { clearInterval(timer); timer = null; setPause(false); };
+  const play = () => { clearInterval(timer); timer = setInterval(() => show(i + 1), 5000); setPause(true); };
+  const go = n => { show(n); if (timer) play(); };
+  document.querySelector(".round.next").onclick = () => go(i + 1);
+  document.querySelector(".round.prev").onclick = () => go(i - 1);
+  thumbs.forEach((t, k) => t.onclick = () => go(k));
+  pause.onclick = () => timer ? stop() : play();
+  still ? stop() : play();
+
+  // Menu bar clock
+  const mc = document.getElementById("menuclock");
+  const tick = () => {
+    const d = new Date();
+    mc.textContent = d.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" }).replace(/,/g, "") + "  " +
+      d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+  };
+  tick(); setInterval(tick, 15000);
+
+  // Face picker
+  const faces = [
+    ["midnight", "Midnight", "a dial", 1], ["departures", "Departures", "a split-flap"], ["ember", "Ember", "a glow"],
+    ["horizon", "Horizon", "a glow"], ["sunset", "Sunset", "big numerals"], ["paper", "Paper", "a dial", 1],
+    ["arrivals", "Arrivals", "a split-flap"], ["poster", "Poster", "big numerals"], ["champagne", "Champagne", "a dial"],
+    ["forest", "Forest", "a dial"], ["lime", "Lime", "a glow"], ["blush", "Blush", "big numerals"],
+    ["editorial", "Editorial", "big numerals"], ["orchid", "Orchid", "a glow"], ["tide", "Tide", "a dial"],
+    ["mono", "Mono", "a dial", 1], ["side-calendar", "Calendar", "side by side"], ["side-world", "World", "side by side"],
+    ["side-year", "Year", "side by side"], ["side-batteries", "Batteries", "side by side"],
+  ];
+  const img = document.getElementById("faceimg"), kind = document.getElementById("facekind"),
+        tier = document.getElementById("facetier"), label = document.getElementById("facename"),
+        chips = document.getElementById("chips");
+  let current = 0;
+  const pick = n => {
+    current = n;
+    const [id, name, k, free] = faces[n];
+    const next = new Image();
+    img.style.opacity = 0.25;
+    next.onload = () => { if (current !== n) return; img.src = next.src; img.alt = `The ${name} face.`; img.style.opacity = 1; };
+    next.src = `assets/faces/${id}.jpg`;
+    label.textContent = `${name} is`; kind.textContent = k;
+    tier.textContent = free ? "Free" : "Tock Pro"; tier.classList.toggle("pro", !free);
+    [...chips.children].forEach((c, j) => c.classList.toggle("on", j === n));
+  };
+  faces.forEach(([, name], n) => {
+    const b = document.createElement("button");
+    b.textContent = name;
+    b.onclick = () => { touched = true; clearInterval(auto); pick(n); };
+    chips.append(b);
+  });
+  pick(0);
+
+  // Cycle through faces while the picker is on screen, until someone picks one.
+  let auto = null, touched = false;
+  if (!still) {
+    new IntersectionObserver(([e]) => {
+      clearInterval(auto);
+      if (e.isIntersecting && !touched) auto = setInterval(() => pick((current + 1) % faces.length), 2600);
+    }, { threshold: 0.5 }).observe(document.querySelector(".picker"));
+  }
+})();
+</script>
 </body>
 </html>
